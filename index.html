@@ -1074,8 +1074,8 @@
                     return;
                 }
 
-                // Aplicar velocidade com desaceleração suave
-                scrollVelocity *= 0.85; // Fricção para desaceleração natural
+                // Aplicar velocidade com desaceleração mais rápida
+                scrollVelocity *= 0.65; // Fricção muito menor para desaceleração mais rápida
                 const newScroll = currentScroll + scrollVelocity;
 
                 // Limitar dentro dos limites da página
@@ -1085,7 +1085,7 @@
                 window.scrollTo(0, finalScroll);
 
                 // Continuar animação se ainda há movimento
-                if (Math.abs(scrollVelocity) > 0.1) {
+                if (Math.abs(scrollVelocity) > 0.05) {
                     scrollAnimationId = requestAnimationFrame(animateScroll);
                 } else {
                     scrollAnimationId = null;
@@ -1100,30 +1100,29 @@
         function addScrollImpulse(direction, intensity = 1) {
             const currentTime = Date.now();
             const timeDelta = currentTime - lastScrollTime;
-
+            
             // Calcular velocidade baseada no tempo entre scrolls
-            // Reduzir velocidade base para movimento mais suave
-            const baseVelocity = 4 * intensity;
-            const timeFactor = Math.min(timeDelta / 16, 1.5); // Reduzir fator de tempo
+            const baseVelocity = 15 * intensity; // Velocidade muito maior
+            const timeFactor = Math.min(timeDelta / 8, 3); // Fator de tempo muito maior
             const velocity = baseVelocity * timeFactor * direction;
-
+            
             // Adicionar à velocidade existente para movimento contínuo
             scrollVelocity += velocity;
-
-            // Limitar velocidade máxima (reduzir para movimento mais suave)
-            scrollVelocity = Math.max(-8, Math.min(8, scrollVelocity));
-
-            // Atualizar alvo baseado na direção (reduzir distância)
+            
+            // Limitar velocidade máxima (muito mais rápido)
+            scrollVelocity = Math.max(-40, Math.min(40, scrollVelocity));
+            
+            // Atualizar alvo baseado na direção (distância muito maior)
             const currentScroll = window.pageYOffset;
-            const scrollAmount = 150 * intensity; // Reduzir distância do scroll
+            const scrollAmount = 500 * intensity; // Distância muito maior
             scrollTarget = Math.max(0, Math.min(
                 currentScroll + (scrollAmount * direction),
                 document.documentElement.scrollHeight - window.innerHeight
             ));
-
+            
             lastScrollTime = currentTime;
             isScrolling = true;
-
+            
             // Iniciar animação contínua
             startContinuousScroll();
         }
@@ -1152,17 +1151,17 @@
 
         // Interceptar scroll do mouse para movimento contínuo
         let scrollAccumulator = 0;
-        const scrollThreshold = 3;
-
+        const scrollThreshold = 0.5; // Muito mais sensível
+        
         function handleScroll(e) {
             e.preventDefault();
-
+            
             scrollAccumulator += e.deltaY || e.detail || e.wheelDelta;
-
+            
             if (Math.abs(scrollAccumulator) >= scrollThreshold) {
                 const direction = scrollAccumulator > 0 ? 1 : -1;
-                const intensity = Math.min(Math.abs(scrollAccumulator) / 50, 2); // Intensidade baseada na força do scroll
-
+                const intensity = Math.min(Math.abs(scrollAccumulator) / 10, 5); // Intensidade muito maior
+                
                 addScrollImpulse(direction, intensity);
                 scrollAccumulator = 0;
             }
@@ -1176,10 +1175,10 @@
         window.addEventListener('keydown', function (e) {
             if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
                 e.preventDefault();
-                addScrollImpulse(1, 0.6); // Scroll para baixo com intensidade mais baixa e suave
+                addScrollImpulse(1, 3); // Scroll para baixo com intensidade muito maior
             } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
                 e.preventDefault();
-                addScrollImpulse(-1, 0.6); // Scroll para cima com intensidade mais baixa e suave
+                addScrollImpulse(-1, 3); // Scroll para cima com intensidade muito maior
             } else if (e.key === 'Home') {
                 e.preventDefault();
                 // Parar scroll atual e ir para o topo
