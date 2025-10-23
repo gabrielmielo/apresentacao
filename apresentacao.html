@@ -258,6 +258,40 @@
             line-height: 1.5;
         }
 
+        /* Client Logo */
+        .client-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto;
+            display: block;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .client-logo:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+        }
+
+        .clients-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        .client-item {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .client-item:hover {
+            transform: translateY(-5px);
+        }
+
         /* Stats */
         .stats {
             display: grid;
@@ -280,10 +314,12 @@
         }
 
         .stat-number {
-            font-size: 52px;
+            font-size: 42px;
             font-weight: 800;
             color: #FFB200;
             margin-bottom: 10px;
+            word-break: break-word;
+            line-height: 1.1;
         }
 
         .stat-label {
@@ -467,20 +503,20 @@
             
             <div class="stats">
                 <div class="stat-card">
-                    <div class="stat-number">5k+</div>
-                    <div class="stat-label">Restaurantes Atendidos</div>
+                    <div class="stat-number">2.249</div>
+                    <div class="stat-label">Clientes Ativos</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">15+</div>
                     <div class="stat-label">Anos de Mercado</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">2M+</div>
-                    <div class="stat-label">Pedidos Processados/Mês</div>
+                    <div class="stat-number">R$ 546.6M</div>
+                    <div class="stat-label">Movimentação Total 2025</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">99.9%</div>
-                    <div class="stat-label">Uptime Garantido</div>
+                    <div class="stat-number">6.07M</div>
+                    <div class="stat-label">Quantidade de Pedidos</div>
                 </div>
             </div>
         </div>
@@ -493,59 +529,52 @@
 
             <div class="team-grid">
                 <div class="team-member">
-                    <div class="avatar">RC</div>
-                    <h4>Rafael Costa</h4>
-                    <div class="role">Tech Lead</div>
-                    <p>10+ anos liderando times de desenvolvimento. Especialista em arquitetura de microsserviços e cloud computing.</p>
-                </div>
-
-                <div class="team-member">
-                    <div class="avatar">MS</div>
-                    <h4>Mariana Silva</h4>
-                    <div class="role">Product Owner</div>
+                    <div class="avatar">P</div>
+                    <h4>Patricia</h4>
+                    <div class="role">Product Owner SR</div>
                     <p>Estrategista de produto com foco em UX. Responsável por traduzir necessidades do negócio em features inovadoras.</p>
                 </div>
 
                 <div class="team-member">
-                    <div class="avatar">CA</div>
-                    <h4>Carlos Almeida</h4>
-                    <div class="role">Backend Senior</div>
-                    <p>Especialista em APIs escaláveis e integrações complexas. Python e Node.js são suas ferramentas preferidas.</p>
+                    <div class="avatar">ES</div>
+                    <h4>Eduardo Santos</h4>
+                    <div class="role">Developer SR (Full-Stack)</div>
+                    <p>8 anos na empresa. Especialista em desenvolvimento full-stack com expertise em arquitetura de sistemas escaláveis.</p>
                 </div>
 
                 <div class="team-member">
-                    <div class="avatar">JP</div>
-                    <h4>Juliana Pereira</h4>
-                    <div class="role">Frontend Lead</h4>
-                    <p>Criadora de interfaces elegantes e performáticas. Expert em React, Vue e Progressive Web Apps.</p>
-                </div>
-
-                <div class="team-member">
-                    <div class="avatar">LR</div>
-                    <h4>Lucas Rodrigues</h4>
-                    <div class="role">Mobile Developer</h4>
-                    <p>Desenvolvedor iOS e Android nativo. Focado em performance e experiência mobile de alto nível.</p>
-                </div>
-
-                <div class="team-member">
-                    <div class="avatar">AF</div>
-                    <h4>Amanda Ferreira</h4>
-                    <div class="role">QA Engineer</div>
-                    <p>Garantia de qualidade em cada release. Automação de testes e CI/CD são sua especialidade.</p>
+                    <div class="avatar">GM</div>
+                    <h4>Gabriel Mielo</h4>
+                    <div class="role">Developer PL (Front-End)</div>
+                    <p>5 anos na empresa. Especialista em desenvolvimento front-end, criando interfaces elegantes e performáticas.</p>
                 </div>
 
                 <div class="team-member">
                     <div class="avatar">TS</div>
-                    <h4>Thiago Santos</h4>
-                    <div class="role">DevOps Engineer</div>
-                    <p>Arquiteto de infraestrutura cloud. Mantém a plataforma rodando 24/7 com alta disponibilidade.</p>
+                    <h4>Tiago da Silva</h4>
+                    <div class="role">Developer JR (Back-End)</div>
+                    <p>6 anos na empresa. Focado em desenvolvimento back-end, mas às vezes dá umas riscadas no front-end também! 😂</p>
                 </div>
 
                 <div class="team-member">
-                    <div class="avatar">BM</div>
-                    <h4>Beatriz Martins</h4>
-                    <div class="role">UX/UI Designer</div>
-                    <p>Designer focada em experiências intuitivas. Transforma complexidade em simplicidade visual.</p>
+                    <div class="avatar">HT</div>
+                    <h4>Henrique Tokunaga</h4>
+                    <div class="role">Developer JR (Mobile + Front-End)</div>
+                    <p>5 anos na empresa. Especialista em desenvolvimento mobile e front-end, criando experiências nativas e web.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">PH</div>
+                    <h4>Paulo Henrique</h4>
+                    <div class="role">QA PL</div>
+                    <p>5 anos na empresa. Responsável pelos testes do que foi desenvolvido, garantindo qualidade em cada release.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">VA</div>
+                    <h4>Vitor Augusto</h4>
+                    <div class="role">QA JR</div>
+                    <p>2 anos e 8 meses na empresa. Responsável pelos testes do que foi desenvolvido, focando em automação e qualidade.</p>
                 </div>
             </div>
         </div>
@@ -558,91 +587,76 @@
 
             <div class="cards-grid">
                 <div class="card">
-                    <h3>🚀 Neemo App 3.0</h3>
-                    <p>Redesenho completo do aplicativo mobile com foco em performance e conversão. Redução de 40% no tempo de checkout e aumento de 35% nas conversões.</p>
+                    <h3>E-commerce Web</h3>
+                    <p>Plataforma web personalizada para cada restaurante (ex: loja.neemo.com.br/restaurante). Interface completa de e-commerce com cardápio, carrinho, checkout e pagamentos integrados.</p>
                 </div>
 
                 <div class="card">
-                    <h3>🔗 API Gateway Universal</h3>
-                    <p>Plataforma de integração que conecta mais de 50 sistemas externos (PDVs, ERPs, pagamentos). Processamento de 500k requisições/hora.</p>
+                    <h3>Super App</h3>
+                    <p>Clube de benefícios exclusivo que oferece autonomia total ao cliente: acompanhar pontos em tempo real, participar de campanhas personalizadas, resgatar recompensas e finalizar pedidos com segurança. Integração completa entre experiência online e offline via PDV.</p>
                 </div>
 
                 <div class="card">
-                    <h3>🤖 IA para Recomendações</h3>
-                    <p>Motor de machine learning que personaliza cardápios baseado no histórico do cliente, aumentando ticket médio em 28%.</p>
+                    <h3>App E-commerce</h3>
+                    <p>Aplicativo mobile com a mesma experiência do e-commerce web através de webview, garantindo consistência entre plataformas e facilitando a manutenção.</p>
                 </div>
 
                 <div class="card">
-                    <h3>📱 Cardápio Digital QR</h3>
-                    <p>Solução contactless para pedidos na mesa. Adotada por mais de 2 mil estabelecimentos durante e pós-pandemia.</p>
+                    <h3>Call Center/Balcão</h3>
+                    <p>Centralização do atendimento telefônico e presencial, organizando e gerenciando pedidos de forma eficiente, ideal para clientes que preferem fazer pedidos por telefone ou pessoalmente.</p>
                 </div>
 
                 <div class="card">
-                    <h3>💳 Neemo Pay</h3>
-                    <p>Gateway de pagamento integrado com split automático e antifraude. Aprovação de 98% das transações.</p>
+                    <h3>Automação para WhatsApp - Zamper</h3>
+                    <p>Implementação de chatbots para automatizar vendas e atendimento via WhatsApp, proporcionando suporte rápido e disponível 24 horas, aumentando a satisfação dos clientes.</p>
                 </div>
 
                 <div class="card">
-                    <h3>📊 Dashboard Analytics</h3>
-                    <p>Painel gerencial com insights em tempo real sobre vendas, produtos mais vendidos, horários de pico e comportamento do cliente.</p>
+                    <h3>Gestor de Pedidos</h3>
+                    <p>Ferramenta central que recebe e gerencia todos os pedidos feitos pelos clientes, seja pelo app, site, WhatsApp ou telefone, organizando e priorizando todas as etapas do delivery.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Painel do Lojista</h3>
+                    <p>Dashboard que permite gerenciar todos os aspectos da operação de delivery e acompanhar o crescimento do negócio, oferecendo dados de vendas em tempo real e auxiliando na tomada de decisões.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Cardápio Digital e QR Code</h3>
+                    <p>Solução que permite aos clientes acessar o cardápio digital e fazer pedidos diretamente da mesa, utilizando QR Code, integrando-se com programas de fidelidade e meios de pagamento online.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="clientes">
+    <section id="clientes" style="background: #FEFEFE; color: #0C0C0C;">
         <div class="container">
-            <h2>Clientes e Resultados</h2>
-            <p class="section-subtitle">Cases de sucesso que comprovam o impacto da nossa tecnologia.</p>
+            <h2 style="color: #5D00A5;">Clientes</h2>
+            <p class="section-subtitle" style="color: #666;">Alguns dos nossos parceiros que confiam na tecnologia Neemo para impulsionar seus negócios.</p>
 
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>🍕 Rede de Pizzarias Bella Massa</h3>
-                    <p><strong>45 unidades</strong><br>Economia de R$ 380 mil/ano em comissões. Aumento de 52% em pedidos diretos após implementação da plataforma Neemo.</p>
-                </div>
-
-                <div class="card">
-                    <h3>🍔 Burger House Premium</h3>
-                    <p><strong>Franquia com 28 lojas</strong><br>Ticket médio aumentou 31% com sistema de recomendações. Fidelização de clientes cresceu 67%.</p>
+            <div class="clients-showcase">
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Almanara.png" alt="Almanara" class="client-logo">
                 </div>
 
-                <div class="card">
-                    <h3>🥗 Saudável & Co</h3>
-                    <p><strong>Rede de alimentação saudável</strong><br>Delivery próprio representa 78% das vendas. ROI positivo em 4 meses de operação.</p>
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Camarada-Camarao.png" alt="Camarada Camarão" class="client-logo">
                 </div>
 
-                <div class="card">
-                    <h3>🍜 Restaurante Kyoto</h3>
-                    <p><strong>Comida japonesa premium</strong><br>Cardápio digital QR reduziu tempo de atendimento em 60%. Avaliação do app: 4.8 estrelas.</p>
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Molecaggio.png" alt="Molecaggio" class="client-logo">
                 </div>
 
-                <div class="card">
-                    <h3>☕ Cafeteria Urban Coffee</h3>
-                    <p><strong>15 unidades</strong><br>Programa de fidelidade digital gerou 12 mil membros ativos em 6 meses. Recompra aumentou 89%.</p>
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2020/06/pizzacrec.png" alt="Pizza Creck" class="client-logo">
                 </div>
 
-                <div class="card">
-                    <h3>🌮 Taco Loco Express</h3>
-                    <p><strong>Dark kitchen</strong><br>Opera 100% digital com Neemo. Processa 800 pedidos/dia com equipe de apenas 12 pessoas.</p>
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2023/08/Rapi-10.png" alt="Rappi 10" class="client-logo">
                 </div>
-            </div>
 
-            <div class="stats" style="margin-top: 80px;">
-                <div class="stat-card">
-                    <div class="stat-number">R$ 2.5M</div>
-                    <div class="stat-label">Economia Média em Comissões</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">+45%</div>
-                    <div class="stat-label">Aumento Médio em Pedidos</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">4.7⭐</div>
-                    <div class="stat-label">Avaliação Média dos Apps</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">92%</div>
-                    <div class="stat-label">Taxa de Satisfação</div>
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2023/05/default.png" alt="Mariana Perdomo" class="client-logo">
                 </div>
             </div>
         </div>
@@ -657,48 +671,104 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q1 2025 - Super App</h4>
-                        <p>Lançamento do conceito de Super App que unifica delivery, reservas, pagamentos e programa de fidelidade em uma única plataforma integrada.</p>
+                        <h4>Otimização de Rota (App Motoboy)</h4>
+                        <p>Implementação de sistema inteligente para otimização de rotas de entrega, melhorando eficiência e tempo de entrega.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q2 2025 - Neemo Voice</h4>
-                        <p>Atendimento por voz com IA para pedidos por telefone. Sistema capaz de processar pedidos complexos com 95% de precisão, liberando equipe para atendimento presencial.</p>
+                        <h4>Área "Você pode gostar" via IA</h4>
+                        <p>Indicação de itens pelo comportamento do cliente dentro de uma loja específica. Produto recomendado via IA - Adicionais ou upgrades.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q3 2025 - Marketplace B2B</h4>
-                        <p>Plataforma para conectar restaurantes a fornecedores, otimizando compras e gestão de estoque com previsão de demanda baseada em IA.</p>
+                        <h4>E-commerce - Tela de Carrinho</h4>
+                        <p>Implementação de tela de carrinho otimizada para melhorar a experiência de compra e conversão.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q4 2025 - Expansão Internacional</h4>
-                        <p>Início das operações na América Latina (Argentina, Chile, Colômbia e México) com versões localizadas da plataforma.</p>
+                        <h4>Gradiente de Meta para Entrega Grátis</h4>
+                        <p>Informar no checkout o quanto falta para frete grátis, incentivando aumento do ticket médio.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q1 2026 - Neemo Autonomous Delivery</h4>
-                        <p>Parceria com startups de robótica para testes piloto de entregas autônomas em condomínios e áreas controladas.</p>
+                        <h4>Mapa por Bairros na Configuração de Entrega</h4>
+                        <p>Implementação de sistema de configuração de entrega por bairros para melhor controle logístico.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Q2 2026 - Blockchain & Web3</h4>
-                        <p>Implementação de programa de fidelidade baseado em blockchain com tokens recompensa e NFTs exclusivos para clientes VIP.</p>
+                        <h4>Recompra dos Últimos Pedidos com IA</h4>
+                        <p>Sistema inteligente para facilitar a recompra dos últimos pedidos, potencialmente implementado com IA.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>CallCenter como Delivery Manual</h4>
+                        <p>Implementação de CallCenter como Delivery Manual Taste (frontend e backend) para melhorar atendimento.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Métricas GA4 - Tracking Avançado</h4>
+                        <p>Adição de eventos para aumentar o tracking do usuário com integração completa do Google Analytics 4.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>BugZero - Migração de Tecnologia Backend</h4>
+                        <p>Migração de tecnologia backend como parte da fundação para melhorar performance e estabilidade.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>E-commerce - Migração Context API para Redux</h4>
+                        <p>Padronização e otimização de estados globais migrando de Context API para Redux.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Implementação de Cookie no E-commerce</h4>
+                        <p>Implementação de sistema de cookies para melhorar experiência do usuário e personalização.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Relatório de Extras dos Pedidos</h4>
+                        <p>Desenvolvimento de relatório específico para análise de extras dos pedidos e insights de vendas.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Melhoria no Fluxo de Endereço</h4>
+                        <p>Otimização do fluxo de cadastro e validação de endereços para melhor experiência do usuário.</p>
                     </div>
                 </div>
             </div>
