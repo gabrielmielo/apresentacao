@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vinda Renata Müller - Equipe Neemo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0C0C0C;
+            color: #FEFEFE;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #411E5A 0%, #5D00A5 100%);
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(240, 70, 45, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 178, 0, 0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 800;
+            color: #FEFEFE;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: #D3CEEA;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            background: #280A3C;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(93, 0, 165, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #FEFEFE;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            color: #FFB200;
+            background: rgba(255, 178, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: #0C0C0C;
+        }
+
+        section:nth-child(odd) {
+            background: linear-gradient(180deg, #0C0C0C 0%, #1a0a26 100%);
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #FFB200;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #D3CEEA;
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #280A3C 0%, #411E5A 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #5D00A5, #F0462D, #FFB200);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #5D00A5;
+            box-shadow: 0 20px 60px rgba(93, 0, 165, 0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            color: #FFB200;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #D3CEEA;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: #280A3C;
+            padding: 30px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            border-color: #F0462D;
+            box-shadow: 0 15px 40px rgba(240, 70, 45, 0.3);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5D00A5, #F0462D);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: #FEFEFE;
+            overflow: hidden;
+            border: 3px solid #FFB200;
+            box-shadow: 0 4px 20px rgba(255, 178, 0, 0.3);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .team-member h4 {
+            color: #FFB200;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .team-member .role {
+            color: #C994F2;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .team-member p {
+            color: #D3CEEA;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Client Logo */
+        .client-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto;
+            display: block;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .client-logo:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+        }
+
+        .clients-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        .client-item {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .client-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Grupo de clientes */
+        .client-group {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #dee2e6;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .group-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #5D00A5;
+        }
+
+        .group-logo {
+            width: 150px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .group-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .group-header h3 {
+            color: #5D00A5;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .group-brands {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 25px;
+            align-items: center;
+        }
+
+        .group-brands .client-item {
+            background: linear-gradient(135deg, #5D00A5 0%, #411E5A 100%);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(93, 0, 165, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .group-brands .client-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(93, 0, 165, 0.4);
+            border-color: #FFB200;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #5D00A5 0%, #411E5A 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(240, 70, 45, 0.4);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #FFB200;
+            margin-bottom: 10px;
+            word-break: break-word;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            color: #D3CEEA;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #5D00A5, #F0462D, #FFB200);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: #280A3C;
+            padding: 30px;
+            border-radius: 15px;
+            width: calc(50% - 40px);
+            position: relative;
+            border: 2px solid #411E5A;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            border-color: #F0462D;
+            transform: translateX(-10px);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #FFB200;
+            border-radius: 50%;
+            border: 4px solid #0C0C0C;
+            top: 30px;
+            z-index: 1;
+        }
+
+        .timeline-content h4 {
+            color: #FFB200;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #D3CEEA;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #5D00A5 0%, #F0462D 100%);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            color: #FEFEFE;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: #D3CEEA;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FFB200;
+            color: #0C0C0C;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 3px solid #FFB200;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: #FFB200;
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 178, 0, 0.4);
+        }
+
+        /* Confetes */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFB200;
+            animation: confettiFall 3s linear forwards;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .confetti:nth-child(odd) {
+            background: #F0462D;
+            width: 8px;
+            height: 8px;
+        }
+
+        .confetti:nth-child(3n) {
+            background: #5D00A5;
+            width: 12px;
+            height: 12px;
+        }
+
+        .confetti:nth-child(4n) {
+            background: #FFB200;
+            width: 6px;
+            height: 6px;
+        }
+
+        .confetti:nth-child(5n) {
+            background: #FEFEFE;
+            width: 10px;
+            height: 10px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetes com física realista */
+        .confetti-physics {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #FFB200;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        .confetti-physics.explosion {
+            animation: confettiExplosion 2s ease-out forwards;
+        }
+
+        @keyframes confettiExplosion {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--random-x), var(--random-y)) rotate(var(--random-rotation)) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #280A3C;
+            padding: 40px 0;
+            text-align: center;
+            color: #A1A1A1;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 32px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-content:hover {
+                transform: translateX(0) !important;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Linx | Food | Neemo</div>
+            <div class="tagline">Software que impulsiona o delivery do futuro</div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#sobre">Sobre Neemo</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#clientes">Clientes</a></li>
+            <li><a href="#proximos">Próximos Passos</a></li>
+        </ul>
+    </nav>
+
+    <section id="sobre">
+        <div class="container">
+            <h2>Sobre a Neemo</h2>
+            <p class="section-subtitle">Pioneira em soluções de delivery personalizado desde 2010, a Neemo faz parte do
+                grupo Linx e atende mais de 5 mil restaurantes em todo o Brasil.</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">2.249</div>
+                    <div class="stat-label">Clientes Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Anos de Mercado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">R$ 546.6M</div>
+                    <div class="stat-label">Movimentação Total 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6.07M</div>
+                    <div class="stat-label">Quantidade de Pedidos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe">
+        <div class="container">
+            <h2>Equipe de Desenvolvimento Neemo Delivery</h2>
+            <p class="section-subtitle">Um time multidisciplinar de experts dedicados a criar as melhores soluções em
+                tecnologia para delivery.</p>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/spWmTR0R/IMG-4765.jpg" alt="Gabriel Mielo">
+                    </div>
+                    <h4>Gabriel Mielo</h4>
+                    <div class="role">Developer PL (Front-End)</div>
+                    <p>5 anos na empresa. Especialista em desenvolvimento front-end, criando interfaces elegantes e
+                        performáticas.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/4ZfN7byc/image-1.jpg" alt="Eduardo Santos">
+                    </div>
+                    <h4>Eduardo Santos</h4>
+                    <div class="role">Developer SR (Full-Stack)</div>
+                    <p>8 anos na empresa. Especialista em desenvolvimento full-stack com expertise em arquitetura de
+                        sistemas escaláveis.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/XxGW80Dq/d8f7f903279d40b9b72c207dfb1ad6c8.png" alt="Tiago da Silva">
+                    </div>
+                    <h4>Tiago da Silva</h4>
+                    <div class="role">Developer JR (Back-End)</div>
+                    <p>6 anos na empresa. Focado em desenvolvimento back-end, mas às vezes dá umas riscadas no front-end
+                        também! 😂</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/p9fgp2t/Foto-Paty-PO-1.jpg" alt="Patricia">
+                    </div>
+                    <h4>Patricia</h4>
+                    <div class="role">Product Owner SR</div>
+                    <p>Estrategista de produto com foco em UX. Responsável por traduzir necessidades do negócio em
+                        features inovadoras.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://media.licdn.com/dms/image/v2/C4E03AQHDttrh3ScuQA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1644531693562?e=1762992000&v=beta&t=cO_Kt3Wu7Bp2aghvTiScnLvJe5o3DF1SPtCXhgeGcNA"
+                            alt="Henrique Tokunaga">
+                    </div>
+                    <h4>Henrique Tokunaga</h4>
+                    <div class="role">Developer JR (Mobile + Front-End)</div>
+                    <p>5 anos na empresa. Especialista em desenvolvimento mobile e front-end, criando experiências
+                        nativas e web.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/VWhVdJ0q/Whats-App-Image-2025-05-22-at-11-19-30-1.jpg"
+                            alt="Paulo Henrique">
+                    </div>
+                    <h4>Paulo Henrique</h4>
+                    <div class="role">QA PL</div>
+                    <p>5 anos na empresa. Responsável pelos testes do que foi desenvolvido, garantindo qualidade em cada
+                        release.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="avatar">
+                        <img src="https://i.ibb.co/sdJdq9Sk/c8d2d45e-acb3-4aa4-a154-3c806bd93942.jpg"
+                            alt="Vitor Augusto">
+                    </div>
+                    <h4>Vitor Augusto</h4>
+                    <div class="role">QA JR</div>
+                    <p>2 anos e 8 meses na empresa. Responsável pelos testes do que foi desenvolvido, focando em
+                        automação e qualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <div class="container">
+            <h2>Principais Projetos</h2>
+            <p class="section-subtitle">Iniciativas que estão transformando o delivery no Brasil.</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>E-commerce Web</h3>
+                    <p>Plataforma web personalizada para cada restaurante (ex: loja.neemo.com.br/restaurante). Interface
+                        completa de e-commerce com cardápio, carrinho, checkout e pagamentos integrados.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Super App</h3>
+                    <p>Clube de benefícios exclusivo que oferece autonomia total ao cliente: acompanhar pontos em tempo
+                        real, participar de campanhas personalizadas, resgatar recompensas e finalizar pedidos com
+                        segurança. Integração completa entre experiência online e offline via PDV.</p>
+                </div>
+
+                <div class="card">
+                    <h3>App E-commerce</h3>
+                    <p>Aplicativo mobile com a mesma experiência do e-commerce web através de webview, garantindo
+                        consistência entre plataformas e facilitando a manutenção.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Call Center/Balcão</h3>
+                    <p>Centralização do atendimento telefônico e presencial, organizando e gerenciando pedidos de forma
+                        eficiente, ideal para clientes que preferem fazer pedidos por telefone ou pessoalmente.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Painel do Lojista</h3>
+                    <p>Dashboard que permite gerenciar todos os aspectos da operação de delivery e acompanhar o
+                        crescimento do negócio, oferecendo dados de vendas em tempo real e auxiliando na tomada de
+                        decisões.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Automação para WhatsApp - Zamper</h3>
+                    <p>Implementação de chatbots para automatizar vendas e atendimento via WhatsApp, proporcionando
+                        suporte rápido e disponível 24 horas, aumentando a satisfação dos clientes.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Connect Linx</h3>
+                    <p>Ferramenta de integração que permite a impressão automática de comandas após o recebimento do
+                        pedido, conectando o sistema Neemo com impressoras físicas para otimizar o fluxo operacional dos
+                        restaurantes.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Cardápio Digital e QR Code</h3>
+                    <p>Solução que permite aos clientes acessar o cardápio digital e fazer pedidos diretamente da mesa,
+                        utilizando QR Code, integrando-se com programas de fidelidade e meios de pagamento online.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Neemo Connect</h3>
+                    <p>Ferramenta descontinuada que ainda é utilizada por alguns clientes para gerenciar pedidos e
+                        impressão de comandas. Solução legada que mantém funcionalidades essenciais para operações de
+                        delivery.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="clientes" style="background: #FEFEFE; color: #0C0C0C;">
+        <div class="container">
+            <h2 style="color: #5D00A5;">Clientes</h2>
+            <p class="section-subtitle" style="color: #666;">Alguns dos nossos parceiros que confiam na tecnologia Neemo
+                para impulsionar seus negócios.</p>
+
+            <div class="clients-showcase">
+                <!-- Grupo HALIPAR -->
+                <div class="client-group">
+                    <div class="group-header">
+                        <img src="https://www.intranet.halipar.com.br/img/logos/halipar.png" alt="Grupo HALIPAR"
+                            class="group-logo">
+                        <h3>Grupo HALIPAR</h3>
+                    </div>
+                    <div class="group-brands">
+                        <div class="client-item">
+                            <img src="https://halipar.com.br/wp-content/uploads/2024/07/logo-griletto.svg" alt="Griletto"
+                                class="client-logo">
+                        </div>
+                        <div class="client-item">
+                            <img src="https://halipar.com.br/wp-content/uploads/2024/04/montana.svg" alt="Montana"
+                                class="client-logo">
+                        </div>
+                        <div class="client-item">
+                            <img src="https://halipar.com.br/wp-content/uploads/2024/04/logo-jinjin-svg.svg" alt="Jin Jin"
+                                class="client-logo">
+                        </div>
+                        <div class="client-item">
+                            <img src="https://halipar.com.br/wp-content/uploads/2024/04/croasonho.svg" alt="Croasonho"
+                                class="client-logo">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outros clientes -->
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Almanara.png" alt="Almanara"
+                        class="client-logo">
+                </div>
+
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Camarada-Camarao.png" alt="Camarada Camarão"
+                        class="client-logo">
+                </div>
+
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2024/04/Molecaggio.png" alt="Molecaggio"
+                        class="client-logo">
+                </div>
+
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2020/06/pizzacrec.png" alt="Pizza Creck"
+                        class="client-logo">
+                </div>
+
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2023/08/Rapi-10.png" alt="Rappi 10"
+                        class="client-logo">
+                </div>
+
+                <div class="client-item">
+                    <img src="https://www.linx.com.br/app/uploads/2023/05/default.png" alt="Mariana Perdomo"
+                        class="client-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proximos">
+        <div class="container">
+            <h2>Próximos Passos</h2>
+            <p class="section-subtitle">Roadmap Q4</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Otimização de Rota (App Motoboy)</h4>
+                        <p>Implementação de sistema inteligente para otimização de rotas de entrega, melhorando
+                            eficiência e tempo de entrega.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Área "Você pode gostar" via IA</h4>
+                        <p>Indicação de itens pelo comportamento do cliente dentro de uma loja específica. Produto
+                            recomendado via IA - Adicionais ou upgrades.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>E-commerce - Tela de Carrinho</h4>
+                        <p>Implementação de tela de carrinho otimizada para melhorar a experiência de compra e
+                            conversão.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Gradiente de Meta para Entrega Grátis</h4>
+                        <p>Informar no checkout o quanto falta para frete grátis, incentivando aumento do ticket médio.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Mapa por Bairros na Configuração de Entrega</h4>
+                        <p>Implementação de sistema de configuração de entrega por bairros para melhor controle
+                            logístico.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Recompra dos Últimos Pedidos com IA</h4>
+                        <p>Sistema inteligente para facilitar a recompra dos últimos pedidos, potencialmente
+                            implementado com IA.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>CallCenter como Delivery Manual</h4>
+                        <p>Implementação de CallCenter como Delivery Manual Taste (frontend e backend) para melhorar
+                            atendimento.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Métricas GA4 - Tracking Avançado</h4>
+                        <p>Adição de eventos para aumentar o tracking do usuário com integração completa do Google
+                            Analytics 4.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>BugZero - Migração de Tecnologia Backend</h4>
+                        <p>Migração de tecnologia backend como parte da fundação para melhorar performance e
+                            estabilidade.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>E-commerce - Migração Context API para Redux</h4>
+                        <p>Padronização e otimização de estados globais migrando de Context API para Redux.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Implementação de Cookie no E-commerce</h4>
+                        <p>Implementação de sistema de cookies para melhorar experiência do usuário e personalização.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Relatório de Extras dos Pedidos</h4>
+                        <p>Desenvolvimento de relatório específico para análise de extras dos pedidos e insights de
+                            vendas.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Melhoria no Fluxo de Endereço</h4>
+                        <p>Otimização do fluxo de cadastro e validação de endereços para melhor experiência do usuário.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Bem-vinda à Equipe Neemo!</h2>
+            <p>Renata Müller, é uma honra tê-la como nossa nova gestora. Esta apresentação foi criada especialmente para você conhecer nossa equipe, projetos e visão de futuro.</p>
+            <a href="#" class="cta-button" id="celebrateBtn">Comemorar</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>Neemo</strong> - Software que impulsiona o delivery do futuro</p>
+            <p>Uma empresa do grupo Linx | Parte da Stone Co.</p>
+            <p style="color: #4F4F4F; font-size: 14px; margin-top: 20px;">© 2025 Neemo. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuração de scroll contínuo e suave
+        let isScrolling = false;
+        let scrollVelocity = 0;
+        let scrollTarget = 0;
+        let scrollAnimationId = null;
+        let lastScrollTime = 0;
+        let scrollDirection = 0;
+
+        // Função para scroll contínuo e suave
+        function startContinuousScroll() {
+            if (scrollAnimationId) return;
+
+            function animateScroll() {
+                const currentScroll = window.pageYOffset;
+                const distance = scrollTarget - currentScroll;
+
+                // Se chegou perto do alvo, parar
+                if (Math.abs(distance) < 1) {
+                    window.scrollTo(0, scrollTarget);
+                    scrollVelocity = 0;
+                    scrollAnimationId = null;
+                    isScrolling = false;
+                    return;
+                }
+
+                // Aplicar velocidade com desaceleração suave
+                scrollVelocity *= 0.85; // Fricção para desaceleração natural
+                const newScroll = currentScroll + scrollVelocity;
+
+                // Limitar dentro dos limites da página
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const finalScroll = Math.max(0, Math.min(newScroll, maxScroll));
+
+                window.scrollTo(0, finalScroll);
+
+                // Continuar animação se ainda há movimento
+                if (Math.abs(scrollVelocity) > 0.1) {
+                    scrollAnimationId = requestAnimationFrame(animateScroll);
+                } else {
+                    scrollAnimationId = null;
+                    isScrolling = false;
+                }
+            }
+
+            scrollAnimationId = requestAnimationFrame(animateScroll);
+        }
+
+        // Função para adicionar impulso ao scroll
+        function addScrollImpulse(direction, intensity = 1) {
+            const currentTime = Date.now();
+            const timeDelta = currentTime - lastScrollTime;
+
+            // Calcular velocidade baseada no tempo entre scrolls
+            // Reduzir velocidade base para movimento mais suave
+            const baseVelocity = 4 * intensity;
+            const timeFactor = Math.min(timeDelta / 16, 1.5); // Reduzir fator de tempo
+            const velocity = baseVelocity * timeFactor * direction;
+
+            // Adicionar à velocidade existente para movimento contínuo
+            scrollVelocity += velocity;
+
+            // Limitar velocidade máxima (reduzir para movimento mais suave)
+            scrollVelocity = Math.max(-8, Math.min(8, scrollVelocity));
+
+            // Atualizar alvo baseado na direção (reduzir distância)
+            const currentScroll = window.pageYOffset;
+            const scrollAmount = 150 * intensity; // Reduzir distância do scroll
+            scrollTarget = Math.max(0, Math.min(
+                currentScroll + (scrollAmount * direction),
+                document.documentElement.scrollHeight - window.innerHeight
+            ));
+
+            lastScrollTime = currentTime;
+            isScrolling = true;
+
+            // Iniciar animação contínua
+            startContinuousScroll();
+        }
+
+        // Interceptar todos os cliques em links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Parar qualquer scroll em andamento
+                    if (scrollAnimationId) {
+                        cancelAnimationFrame(scrollAnimationId);
+                        scrollAnimationId = null;
+                    }
+
+                    // Usar scroll nativo suave para navegação
+                    const targetPosition = target.offsetTop - 80; // Offset para navegação fixa
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Interceptar scroll do mouse para movimento contínuo
+        let scrollAccumulator = 0;
+        const scrollThreshold = 3;
+
+        function handleScroll(e) {
+            e.preventDefault();
+
+            scrollAccumulator += e.deltaY || e.detail || e.wheelDelta;
+
+            if (Math.abs(scrollAccumulator) >= scrollThreshold) {
+                const direction = scrollAccumulator > 0 ? 1 : -1;
+                const intensity = Math.min(Math.abs(scrollAccumulator) / 50, 2); // Intensidade baseada na força do scroll
+
+                addScrollImpulse(direction, intensity);
+                scrollAccumulator = 0;
+            }
+        }
+
+        // Adicionar listeners para diferentes tipos de scroll
+        window.addEventListener('wheel', handleScroll, { passive: false });
+        window.addEventListener('DOMMouseScroll', handleScroll, { passive: false });
+
+        // Interceptar scroll via teclado para movimento contínuo
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                addScrollImpulse(1, 0.6); // Scroll para baixo com intensidade mais baixa e suave
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                addScrollImpulse(-1, 0.6); // Scroll para cima com intensidade mais baixa e suave
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                // Parar scroll atual e ir para o topo
+                if (scrollAnimationId) {
+                    cancelAnimationFrame(scrollAnimationId);
+                    scrollAnimationId = null;
+                }
+                scrollTarget = 0;
+                scrollVelocity = 0;
+                isScrolling = true;
+                startContinuousScroll();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                // Parar scroll atual e ir para o final
+                if (scrollAnimationId) {
+                    cancelAnimationFrame(scrollAnimationId);
+                    scrollAnimationId = null;
+                }
+                scrollTarget = document.documentElement.scrollHeight - window.innerHeight;
+                scrollVelocity = 0;
+                isScrolling = true;
+                startContinuousScroll();
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .team-member, .stat-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Adicionar indicador visual de scroll
+        function createScrollIndicator() {
+            const indicator = document.createElement('div');
+            indicator.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, #5D00A5, #F0462D, #FFB200);
+                transform-origin: left;
+                transform: scaleX(0);
+                z-index: 1000;
+                transition: transform 0.1s ease;
+            `;
+            document.body.appendChild(indicator);
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = scrollTop / docHeight;
+                indicator.style.transform = `scaleX(${scrollPercent})`;
+            });
+        }
+
+        // Inicializar indicador de scroll
+        createScrollIndicator();
+
+        // Função para criar explosão de confetes do botão
+        function createButtonExplosion() {
+            const button = document.getElementById('celebrateBtn');
+            const buttonRect = button.getBoundingClientRect();
+            const centerX = buttonRect.left + buttonRect.width / 2;
+            const centerY = buttonRect.top + buttonRect.height / 2;
+            
+            const colors = ['#FFB200', '#F0462D', '#5D00A5', '#FEFEFE', '#FFB200'];
+            const explosionCount = 30;
+            
+            for (let i = 0; i < explosionCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-physics explosion';
+                
+                // Posicionar no centro do botão
+                confetti.style.left = centerX + 'px';
+                confetti.style.top = centerY + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                
+                // Física realista - direções aleatórias com força variável
+                const angle = (Math.PI * 2 * i) / explosionCount + (Math.random() - 0.5) * 0.5;
+                const force = Math.random() * 200 + 100; // Força entre 100-300px
+                const randomX = Math.cos(angle) * force + (Math.random() - 0.5) * 50;
+                const randomY = Math.sin(angle) * force + (Math.random() - 0.5) * 50;
+                const randomRotation = (Math.random() - 0.5) * 1440; // -720 a +720 graus
+                
+                // Aplicar variáveis CSS para animação
+                confetti.style.setProperty('--random-x', randomX + 'px');
+                confetti.style.setProperty('--random-y', randomY + 'px');
+                confetti.style.setProperty('--random-rotation', randomRotation + 'deg');
+                
+                document.body.appendChild(confetti);
+                
+                // Remover após animação
+                setTimeout(() => {
+                    if (confetti && confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 2000);
+            }
+        }
+
+        // Contador global de chuvas de confetes ativas
+        let activeConfettiRains = 0;
+        const maxConfettiRains = 3;
+
+        // Função para criar confetes
+        function createConfetti() {
+            // Verificar se já atingiu o limite
+            if (activeConfettiRains >= maxConfettiRains) {
+                console.log('Limite de chuvas de confetes atingido (3). Aguarde finalizar...');
+                return;
+            }
+            
+            activeConfettiRains++;
+            console.log(`Criando chuva de confetes ${activeConfettiRains}/3...`);
+            
+            const colors = ['#FFB200', '#F0462D', '#5D00A5', '#FEFEFE', '#FFB200'];
+            let confettiInterval;
+            let timeElapsed = 0;
+            const duration = 10000; // 10 segundos
+            
+            // Função para criar um lote de confetes
+            function createConfettiBatch() {
+                const batchSize = 15; // 15 confetes por lote
+                
+                for (let i = 0; i < batchSize; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.animation = `confettiFall ${Math.random() * 2 + 3}s linear forwards`;
+                    confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remover confete após animação
+                    setTimeout(() => {
+                        if (confetti && confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, 6000);
+                }
+            }
+            
+            // Criar primeiro lote imediatamente
+            createConfettiBatch();
+            
+            // Criar novos lotes a cada 200ms
+            confettiInterval = setInterval(() => {
+                timeElapsed += 200;
+                createConfettiBatch();
+                
+                // Parar após 10 segundos
+                if (timeElapsed >= duration) {
+                    clearInterval(confettiInterval);
+                    activeConfettiRains--;
+                    console.log(`Chuva de confetes finalizada. Ativas: ${activeConfettiRains}/3`);
+                }
+            }, 200);
+        }
+
+        // Adicionar evento de clique ao botão de comemorar
+        document.addEventListener('DOMContentLoaded', function() {
+            const celebrateBtn = document.getElementById('celebrateBtn');
+            if (celebrateBtn) {
+                celebrateBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Explosão imediata do botão
+                    createButtonExplosion();
+                    
+                    // Chuva de confetes por 10 segundos
+                    createConfetti();
+                    
+                    return false;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
