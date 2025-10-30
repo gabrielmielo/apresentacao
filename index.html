@@ -218,6 +218,27 @@
             font-size: 16px;
         }
 
+        .project-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: rgba(255, 178, 0, 0.1);
+            color: #FFB200;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid #FFB200;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background: #FFB200;
+            color: #0C0C0C;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 178, 0, 0.4);
+        }
+
         /* Team Section */
         .team-grid {
             display: grid;
@@ -775,11 +796,13 @@
             <h2>Principais Projetos</h2>
             <p class="section-subtitle">Iniciativas que estão transformando o delivery no Brasil.</p>
 
+            <h3 style="color: #FFB200; font-size: 28px; margin: 40px 0 30px 0; text-align: left;">Projetos Ativos</h3>
             <div class="cards-grid">
                 <div class="card">
                     <h3>E-commerce Web</h3>
                     <p>Plataforma web personalizada para cada restaurante (ex: loja.neemo.com.br/restaurante). Interface
                         completa de e-commerce com cardápio, carrinho, checkout e pagamentos integrados.</p>
+                    <a href="https://loja.neemo.com.br/mielo" target="_blank" class="project-link">Acessar Projeto →</a>
                 </div>
 
                 <div class="card">
@@ -806,6 +829,7 @@
                     <p>Dashboard que permite gerenciar todos os aspectos da operação de delivery e acompanhar o
                         crescimento do negócio, oferecendo dados de vendas em tempo real e auxiliando na tomada de
                         decisões.</p>
+                    <a href="https://app.neemo.com.br/" target="_blank" class="project-link">Acessar Projeto →</a>
                 </div>
 
                 <div class="card">
@@ -819,6 +843,7 @@
                     <p>Ferramenta de integração que permite a impressão automática de comandas após o recebimento do
                         pedido, conectando o sistema Neemo com impressoras físicas para otimizar o fluxo operacional dos
                         restaurantes.</p>
+                    <a href="https://connectlinx.neemo.com.br/" target="_blank" class="project-link">Acessar Projeto →</a>
                 </div>
 
                 <div class="card">
@@ -826,14 +851,41 @@
                     <p>Solução que permite aos clientes acessar o cardápio digital e fazer pedidos diretamente da mesa,
                         utilizando QR Code, integrando-se com programas de fidelidade e meios de pagamento online.</p>
                 </div>
-                
-                <div class="card">
+            </div>
+
+            <h3 style="color: #F0462D; font-size: 28px; margin: 60px 0 30px 0; text-align: left;">Projetos Legados</h3>
+            <p style="color: #D3CEEA; font-size: 16px; margin-bottom: 30px; text-align: left; max-width: 100%;">
+                Soluções descontinuadas que ainda são mantidas para alguns clientes específicos.
+            </p>
+            <div class="cards-grid">
+                <div class="card" style="border: 2px solid rgba(240, 70, 45, 0.3); opacity: 0.85;">
+                    <h3>E-commerce Web (Legado)</h3>
+                    <p>Versão anterior da plataforma web de e-commerce. Sistema legado mantido para clientes que ainda não migraram para a nova arquitetura, preservando funcionalidades essenciais de cardápio, carrinho e checkout.</p>
+                    <a href="https://deliveryapp.neemo.com.br/delivery/6324/menu" target="_blank" class="project-link">Acessar Projeto →</a>
+                </div>
+
+                <div class="card" style="border: 2px solid rgba(240, 70, 45, 0.3); opacity: 0.85;">
+                    <h3>App E-commerce (Legado V1)</h3>
+                    <p>Primeira versão legada do aplicativo mobile. Não tem mais manutenção.</p>
+                </div>
+
+                <div class="card" style="border: 2px solid rgba(240, 70, 45, 0.3); opacity: 0.85;">
+                    <h3>App E-commerce (Legado V2)</h3>
+                    <p>Segunda versão legada do aplicativo mobile. Versão intermediária mantida com manutenções somente quando necessário.</p>
+                </div>
+
+                <div class="card" style="border: 2px solid rgba(240, 70, 45, 0.3); opacity: 0.85;">
+                    <h3>Painel do Lojista (Legado)</h3>
+                    <p>Versão anterior do dashboard de gerenciamento. Sistema legado que ainda oferece funcionalidades essenciais de gestão de pedidos e relatórios para clientes específicos.</p>
+                    <a href="https://deliveryapp.neemo.com.br/admin/dashboard" target="_blank" class="project-link">Acessar Projeto →</a>
+                </div>
+
+                <div class="card" style="border: 2px solid rgba(240, 70, 45, 0.3); opacity: 0.85;">
                     <h3>Neemo Connect</h3>
                     <p>Ferramenta descontinuada que ainda é utilizada por alguns clientes para gerenciar pedidos e
                         impressão de comandas. Solução legada que mantém funcionalidades essenciais para operações de
                         delivery.</p>
                 </div>
-
             </div>
         </div>
     </section>
